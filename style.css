@@ -1058,3 +1058,9 @@ button:focus-visible,input:focus-visible,select:focus-visible {outline-color:var
 :root[data-mode="dark"] .flip-card .card-front small,:root[data-mode="dark"] .flip-card #phonetic {color:var(--text);}
 :root[data-mode="dark"] .flip-card #wordType,:root[data-mode="dark"] .flip-card .sound-button {background:var(--jelly-dark-tile);color:var(--text);}
 :root[data-mode="dark"] .nav-button.active {background:var(--jelly-dark);}
+
+/* Adaptive mascot opacity: final five themes */
+:root { --mascot-opacity: 1; }
+:root[data-theme="green"], :root[data-theme="purple"], :root[data-theme="pink"] { --mascot-opacity: .75; }
+:root[data-theme="orange"] { --mascot-opacity: .65; }
+.progress-dog { opacity: var(--mascot-opacity); }
