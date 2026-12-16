@@ -1013,3 +1013,20 @@ input,select {background:var(--surface);color:var(--text);}
 #settings .settings-footer {text-align:center;color:var(--gray);padding:25px 8px;font-size:.8rem;line-height:1.7;}
 #settings .settings-footer h3 {color:var(--blue);margin:0;}
 #home .random-entry:last-child {margin-bottom:12px;}
+
+/* V12 Jelly preview */
+:root:not([data-mode="dark"])[data-theme="blue"]{--text:#315F89;--gray:#526f87;--light-blue:#E3F2FD;}
+#home .goal{background:linear-gradient(145deg,#dceefa,#C5DFF1);color:#315F89;border:1px solid white;box-shadow:inset 0 2px 5px #ffffffaa,0 8px 20px #315f8915;}
+#home .progress{overflow:visible;background:#fff;height:10px;margin:24px 18px 16px;}
+#dailyProgress{position:relative;background:#76b3e3;}
+.progress-dog{position:absolute;right:-19px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;object-fit:cover;}
+#home .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+#home .menu-card{text-align:center;min-height:120px;border:1px solid #ffffffaa;background:linear-gradient(145deg,#ffffffed,#e9f4ffb0);box-shadow:inset 0 2px 3px #fff,0 5px 12px #315f8915;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#home .icon-box{margin:0 auto 8px;background:transparent;color:var(--blue);}
+#home .pending{font-size:10px;color:var(--gray);margin-top:5px;}
+.jelly-heading{margin:24px 0 12px;color:var(--text);}
+:root[data-mode="dark"] #home .menu-card{background:linear-gradient(145deg,#293c54,#1e293b);border-color:#475569;box-shadow:none;}
+:root[data-mode="dark"] #home .goal{background:#29435e;color:#e3f2fd;border-color:#475569;}
+.wb-sound-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--border);}
+.wb-sound-row label{flex:1 1 100%;color:var(--text);}.wb-sound-row select{flex:1;min-width:0;max-width:85%;}.wb-sound-row button{padding:8px 12px;border-radius:12px;background:var(--blue);color:white;}.wb-sound-row input[type=range]{width:100%;accent-color:var(--blue);}.wb-sound-row input[type=checkbox]{margin-left:12px;accent-color:var(--blue);}
+@media(prefers-reduced-motion:reduce){#dailyProgress,.menu-card{transition:none;}}

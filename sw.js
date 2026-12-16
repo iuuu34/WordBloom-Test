@@ -1,8 +1,9 @@
 
-// WordBloom V11.0
-// Service Worker - Cache V2
+ // WordBloom V11.0
+ // Bug 02 - Cache Fix Core 5
 
-const CACHE = 'wordbloom-v11-core-4:' + self.registration.scope;
+const SCOPE = self.registration.scope;
+const CACHE = 'wordbloom-v12-jelly-preview-1:' + SCOPE;
 
 const CORE = [
   './index.html',
@@ -17,30 +18,42 @@ const CORE = [
 const LUCIDE =
   'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js';
 
-// 安装及离线缓存
+// 安装新版缓存
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(async cache => {
-      await cache.addAll(CORE);
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
 
-      try {
-        await cache.add(LUCIDE);
-      } catch (e) {}
-    })
-  );
+    await cache.addAll(
+      CORE.map(path => new Request(
+        new URL(path, SCOPE).href,
+        { cache: 'reload' }
+      ))
+    );
+
+    try {
+      await cache.add(
+        new Request(LUCIDE, { cache: 'reload' })
+      );
+    } catch (error) {
+      console.warn('Lucide cache unavailable', error);
+    }
+
+    await self.skipWaiting();
+  })());
 });
 
-// 更新缓存版本
+// 激活新版并清理当前路径的旧缓存
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) {
-      if (
-        key.startsWith('wordbloom-v11-core-') && key.endsWith(self.registration.scope) &&
+    const keys = await caches.keys();
+
+    await Promise.all(
+      keys.filter(key =>
+        (key.startsWith('wordbloom-v11-core-') || key.startsWith('wordbloom-v12-jelly-preview-')) &&
+        key.endsWith(':' + SCOPE) &&
         key !== CACHE
-      ) {
-        await caches.delete(key);
-      }
-    }
+      ).map(key => caches.delete(key))
+    );
 
     await self.clients.claim();
   })());
@@ -49,74 +62,77 @@ self.addEventListener('activate', event => {
 // 保留应用更新功能
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') {
-    self.skipWaiting();
+    event.waitUntil(self.skipWaiting());
   }
 });
 
-// 网页请求及离线功能
+// 网络优先，离线时使用缓存
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
 
-  const url = new URL(event.request.url);
-  const scope = new URL(self.registration.scope);
+  if (request.method !== 'GET') return;
 
-  const privacyURL = new URL(
-    './privacy.html',
-    scope
-  );
+  const url = new URL(request.url);
+  const scope = new URL(SCOPE);
+
+  const inScope =
+    url.origin === scope.origin &&
+    url.pathname.startsWith(scope.pathname);
+
+  if (!inScope && url.href !== LUCIDE) return;
 
   const indexURL = new URL(
-    './index.html',
-    scope
-  );
+    './index.html', SCOPE
+  ).href;
 
-  // 隐私政策独立网页
-  if (
-    url.origin === privacyURL.origin &&
-    url.pathname === privacyURL.pathname
-  ) {
-    event.respondWith(
-      fetch(event.request).catch(() =>
-        caches.open(CACHE).then(cache =>
-          cache.match('./privacy.html')
-        )
-      )
-    );
-
-    return;
-  }
-
-  // WordBloom 主应用
-  if (
-    event.request.mode === 'navigate' &&
-    url.origin === scope.origin &&
+  const isHome =
+    request.mode === 'navigate' &&
+    inScope &&
     (
       url.pathname === scope.pathname ||
-      url.pathname === indexURL.pathname
-    )
-  ) {
-    event.respondWith(
-      caches.open(CACHE)
-        .then(cache => cache.match('./index.html'))
-        .then(response =>
-          response || fetch(event.request)
-        )
+      url.pathname === new URL(indexURL).pathname
     );
 
-    return;
-  }
+  const cacheKey = isHome
+    ? indexURL
+    : request;
 
-  // 其他资源
-  if (
-    url.origin === self.location.origin ||
-    url.href === LUCIDE
-  ) {
-    event.respondWith(
-      caches.open(CACHE)
-        .then(cache => cache.match(event.request))
-        .then(response =>
-          response || fetch(event.request)
-        )
-    );
-  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+
+    try {
+      const response = await fetch(
+        request,
+        { cache: 'no-cache' }
+      );
+
+      if (response.ok) {
+        try {
+          await cache.put(
+            cacheKey,
+            response.clone()
+          );
+        } catch (error) {
+          console.warn('Cache write failed', error);
+        }
+      }
+
+      return response;
+
+    } catch (error) {
+      const cached = await cache.match(cacheKey);
+
+      if (cached) return cached;
+
+      return new Response(
+        'WordBloom is offline.',
+        {
+          status: 503,
+          headers: {
+            'Content-Type': 'text/plain'
+          }
+        }
+      );
+    }
+  })());
 });

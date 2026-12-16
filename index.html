@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0">
-  <title>WordBloom V11.0</title>
+  <title>WordBloom V12.0 Jelly Preview</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <link rel="manifest" href="manifest.json">
@@ -18,11 +18,9 @@
   <header>
     <div>
       <h1>WordBloom</h1>
-      <p>每天进步一点点</p>
+      <p>Learn a little. Bloom every day.</p>
     </div>
-    <div class="logo">
-      <i data-lucide="book-open"></i>
-    </div>
+    
   </header>
 
   <!-- 首页 -->
@@ -38,64 +36,13 @@
       <h2 id="dailyCount">0 / 20</h2>
 
       <div class="progress">
-        <div id="dailyProgress"></div>
+        <div id="dailyProgress"><img class="progress-dog" src="icon-192(3)-1.png" alt=""></div>
       </div>
 
       <p id="goalMessage">开启今天的英文学习吧！</p>
     </div>
 
-    <button class="random-entry" onclick="openPage('smart')"><i data-lucide="brain"></i><div><strong>智能复习 · Smart Review</strong><small id="smartBadge"></small></div></button><h3>学习功能</h3>
-
-    <div class="menu">
-
-      <button class="menu-card"
-        onclick="startStudy()">
-        <div class="icon-box">
-          <i data-lucide="layers"></i>
-        </div>
-        <strong>单词记忆</strong>
-        <small>Flashcards</small>
-      </button>
-
-      <button class="menu-card"
-        onclick="startQuiz()">
-        <div class="icon-box">
-          <i data-lucide="clipboard-check"></i>
-        </div>
-        <strong>单词测试</strong>
-        <small>Quiz</small>
-      </button>
-
-      <button class="menu-card"
-        onclick="openPage('vocabulary')">
-        <div class="icon-box">
-          <i data-lucide="book-marked"></i>
-        </div>
-        <strong>我的单词本</strong>
-        <small>Vocabulary</small>
-      </button>
-
-      <button class="menu-card"
-        onclick="openPage('review')">
-        <div class="icon-box">
-          <i data-lucide="rotate-ccw"></i>
-        </div>
-        <strong>错题复习</strong>
-        <small id="reviewBadge">Review · 0</small>
-      </button>
-
-    </div>
-
-    <button class="random-entry"
-      onclick="startStudy(true)">
-      <i data-lucide="shuffle"></i>
-      <div>
-        <strong>随机学习</strong>
-        <small>Shuffle Mode</small>
-      </div>
-      <i data-lucide="chevron-right"></i>
-    </button>
-
+<h3 class="jelly-heading">词汇学习 · Vocabulary</h3><div class="menu"><button class="menu-card" onclick="startStudy()"><div class="icon-box"><i data-lucide="layers"></i></div><strong>单词记忆</strong><small>Flashcards</small></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="library"></i></div><strong>超级词汇库</strong><small>Word Library</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="quote"></i></div><strong>谚语与习语</strong><small>Proverbs & Idioms</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="sparkles"></i></div><strong>优美句子</strong><small>Beautiful Sentences</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="openPage('vocabulary')"><div class="icon-box"><i data-lucide="book-marked"></i></div><strong>我的单词本</strong><small>My Vocabulary</small></button><button class="menu-card" onclick="startStudy(true)"><div class="icon-box"><i data-lucide="shuffle"></i></div><strong>随机学习</strong><small>Shuffle</small></button></div><h3 class="jelly-heading">专项训练 · Practice</h3><div class="menu"><button class="menu-card" onclick="startQuiz()"><div class="icon-box"><i data-lucide="clipboard-check"></i></div><strong>单词测验</strong><small>Quiz</small></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="keyboard"></i></div><strong>拼写训练</strong><small>Spelling</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="headphones"></i></div><strong>听力训练</strong><small>Listening</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="mic"></i></div><strong>口试训练</strong><small>Speaking</small><span class="pending">Coming soon</span></button></div><h3 class="jelly-heading">写作与语法 · Writing & Grammar</h3><div class="menu"><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="pencil"></i></div><strong>AI 作文老师</strong><small>Writing Coach</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="graduation-cap"></i></div><strong>语法课堂</strong><small>Grammar Academy</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="file-text"></i></div><strong>作文素材库</strong><small>Essay Library</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="notebook-pen"></i></div><strong>我的作文</strong><small>My Essays</small><span class="pending">Coming soon</span></button></div><h3 class="jelly-heading">复习与成长 · Review & Growth</h3><div class="menu"><button class="menu-card" onclick="openPage('smart')"><div class="icon-box"><i data-lucide="brain"></i></div><strong>智能复习</strong><small>Smart Review</small><small id="smartBadge"></small></button><button class="menu-card" onclick="openPage('review')"><div class="icon-box"><i data-lucide="rotate-ccw"></i></div><strong>错题复习</strong><small>Mistakes</small><small id="reviewBadge"></small></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="calendar"></i></div><strong>学习日历</strong><small>Calendar</small><span class="pending">Coming soon</span></button><button class="menu-card" onclick="wbPending()"><div class="icon-box"><i data-lucide="trophy"></i></div><strong>学习成就</strong><small>Achievements</small><span class="pending">Coming soon</span></button></div>
 </main>
 
 
@@ -484,7 +431,7 @@
       </button>
 
 </div>
-    <h4 class="settings-caption">ABOUT · 关于应用</h4>
+    <h4 class="settings-caption">声音与音效 · Sound &amp; Effects</h4><div class="white-card settings-group" id="wbSoundSettings"></div><h4 class="settings-caption">ABOUT · 关于应用</h4>
     <div class="white-card settings-group">
       <a class="settings-row settings-link" href="./privacy.html"><i data-lucide="shield-check"></i><span>隐私政策</span><i data-lucide="chevron-right"></i></a>
       <a class="settings-row settings-link" href="mailto:wordbloom00@gmail.com"><i data-lucide="mail"></i><span>联系我们</span><i data-lucide="chevron-right"></i></a>
@@ -492,7 +439,7 @@
       <button id="updateApp" class="settings-row settings-link" hidden><i data-lucide="refresh-cw"></i><span>应用新版并重新加载</span><i data-lucide="chevron-right"></i></button>
       <p id="installHint" class="settings-note">可在浏览器菜单中寻找安装应用或添加到主屏幕。</p>
     </div>
-    <div class="settings-footer"><h3>WordBloom</h3><p>Version 11.0</p><p>Learn a little. Bloom every day.</p><small id="pwaStatus" role="status">正在检查离线支持…</small></div>
+    <div class="settings-footer"><h3>WordBloom</h3><p>Version 12.0 · Jelly Preview</p><p>Learn a little. Bloom every day.</p><small id="pwaStatus" role="status">正在检查离线支持…</small></div>
   </main>
 
 
