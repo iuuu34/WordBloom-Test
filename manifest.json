@@ -1,0 +1,89 @@
+
+{
+  "id": "./",
+  "name": "WordBloom",
+  "short_name": "WordBloom",
+  "description": "Learn a little. Bloom every day. Learn English with flashcards, quizzes and smart review.",
+  "lang": "zh",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "any",
+  "background_color": "#E3F2FD",
+  "theme_color": "#4F87D9",
+  "categories": ["education", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192(3)-1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512(3).png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./file_0000000009e082078d5d402dd4311ceb.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_00000000557882119c6fc52aa4bd3541.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_000000008850821189fb64083e782c16.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_00000000b28c821199b6046b5aa4b2f1.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_00000000cf8c821188a028f945f4be3f.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_00000000ee408211a6b4d64571471609.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_00000000f9b48207a1ce23a48b24e4b5.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./file_00000000ff48821180855fd44e0a3e18.png",
+      "sizes": "1086x1448",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "./screenshot-wide.png",
+      "sizes": "1513x1019",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "WordBloom Home Screen"
+    }
+  ]
+}

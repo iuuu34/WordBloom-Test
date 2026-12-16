@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+  <title>WordBloom V11.0</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4F87D9">
+  <link rel="apple-touch-icon" href="icon-192(3)-1.png">
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <h1>WordBloom</h1>
+      <p>每天进步一点点</p>
+    </div>
+    <div class="logo">
+      <i data-lucide="book-open"></i>
+    </div>
+  </header>
+
+  <!-- 首页 -->
+
+  <main id="home" class="page">
+
+    <div class="goal">
+      <div class="between">
+        <span>今日学习目标 · DAILY GOAL</span>
+        <i data-lucide="target"></i>
+      </div>
+
+      <h2 id="dailyCount">0 / 20</h2>
+
+      <div class="progress">
+        <div id="dailyProgress"></div>
+      </div>
+
+      <p id="goalMessage">开启今天的英文学习吧！</p>
+    </div>
+
+    <button class="random-entry" onclick="openPage('smart')"><i data-lucide="brain"></i><div><strong>智能复习 · Smart Review</strong><small id="smartBadge"></small></div></button><h3>学习功能</h3>
+
+    <div class="menu">
+
+      <button class="menu-card"
+        onclick="startStudy()">
+        <div class="icon-box">
+          <i data-lucide="layers"></i>
+        </div>
+        <strong>单词记忆</strong>
+        <small>Flashcards</small>
+      </button>
+
+      <button class="menu-card"
+        onclick="startQuiz()">
+        <div class="icon-box">
+          <i data-lucide="clipboard-check"></i>
+        </div>
+        <strong>单词测试</strong>
+        <small>Quiz</small>
+      </button>
+
+      <button class="menu-card"
+        onclick="openPage('vocabulary')">
+        <div class="icon-box">
+          <i data-lucide="book-marked"></i>
+        </div>
+        <strong>我的单词本</strong>
+        <small>Vocabulary</small>
+      </button>
+
+      <button class="menu-card"
+        onclick="openPage('review')">
+        <div class="icon-box">
+          <i data-lucide="rotate-ccw"></i>
+        </div>
+        <strong>错题复习</strong>
+        <small id="reviewBadge">Review · 0</small>
+      </button>
+
+    </div>
+
+    <button class="random-entry"
+      onclick="startStudy(true)">
+      <i data-lucide="shuffle"></i>
+      <div>
+        <strong>随机学习</strong>
+        <small>Shuffle Mode</small>
+      </div>
+      <i data-lucide="chevron-right"></i>
+    </button>
+
+    <div class="white-card quote">
+      <h4>
+        <i data-lucide="quote"></i>
+        每日一句 · Daily Quote
+      </h4>
+      <strong>Every day is a new beginning.</strong>
+      <p>每一天都是一个新的开始。</p>
+    </div>
+
+  </main>
+
+
+  <!-- 单词记忆 -->
+
+  <main id="study" class="page" hidden>
+
+    <div class="between section-title">
+      <h3 id="studyTitle">单词记忆 · Flashcards</h3>
+      <span id="wordNumber">1 / 20</span>
+    </div>
+
+    <div class="progress blue-progress">
+      <div id="studyProgress"></div>
+    </div>
+
+    <div class="flip-scene">
+
+      <div class="flip-card" id="flipCard">
+
+        <!-- 正面 -->
+
+        <div class="card-face card-front"
+          onclick="showMeaning()">
+
+          <small>ENGLISH VOCABULARY</small>
+
+          <h2 id="word">Achieve</h2>
+          <p id="phonetic"></p>
+          <span id="wordType"></span>
+
+          <button class="sound-button"
+            onclick="event.stopPropagation(); speakWord()"
+            aria-label="朗读单词">
+            <i data-lucide="volume-2"></i>
+          </button>
+
+          <small>点击卡片查看意思</small>
+
+        </div>
+
+        <!-- 背面 -->
+
+        <div class="card-face card-back"
+          onclick="showMeaning()">
+
+          <small>CHINESE</small>
+
+          <h2 id="chinese"></h2>
+
+          <hr>
+
+          <small>EXAMPLE SENTENCE</small>
+
+          <strong id="example"></strong>
+          <p id="exampleChinese"></p>
+
+          <small>点击卡片返回正面</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <button class="primary"
+      id="meaningButton"
+      onclick="showMeaning()">
+      查看意思
+    </button>
+
+    <div class="two-columns">
+      <button class="secondary"
+        onclick="previousWord()">
+        <i data-lucide="chevron-left"></i>
+        上一个
+      </button>
+
+      <button class="secondary"
+        onclick="nextWord()">
+        下一个
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="two-columns">
+      <button class="unknown"
+        onclick="markWord(false)">
+        <i data-lucide="x-circle"></i>
+        不认识
+      </button>
+
+      <button class="known"
+        onclick="markWord(true)">
+        <i data-lucide="check-circle"></i>
+        认识
+      </button>
+    </div>
+
+    <div class="white-card between">
+      <div>
+        <strong>随机学习</strong>
+        <small>Shuffle Mode</small>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox"
+          id="randomSwitch"
+          onchange="toggleRandom()">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="between study-stats">
+      <span id="knownCount">认识：0</span>
+      <span id="unknownCount">不认识：0</span>
+    </div>
+
+    <button class="secondary full-width"
+      id="exitReviewButton"
+      onclick="openPage('review')" hidden>
+      返回错题本
+    </button>
+
+  </main>
+
+
+  <!-- 单词测试 -->
+
+  <main id="quiz" class="page" hidden>
+
+    <div class="between section-title">
+      <h3>单词测试 · Quiz</h3>
+      <span id="quizNumber">1 / 10</span>
+    </div>
+
+    <div class="progress blue-progress">
+      <div id="quizProgress"></div>
+    </div>
+
+    <div class="white-card quiz-question">
+
+      <small>请选择正确的华文意思</small>
+
+      <h2 id="quizWord"></h2>
+
+      <p id="quizPhonetic"></p>
+
+      <button class="sound-button"
+        onclick="speakQuizWord()"
+        aria-label="朗读题目">
+        <i data-lucide="volume-2"></i>
+      </button>
+
+    </div>
+
+    <div id="quizOptions"></div>
+
+    <div id="quizFeedback" hidden></div>
+
+    <button class="primary"
+      id="nextQuizButton"
+      onclick="nextQuestion()" disabled>
+      下一题
+    </button>
+
+    <button class="secondary full-width"
+      onclick="exitQuiz()">
+      退出测试
+    </button>
+
+  </main>
+
+
+  <!-- 测试结果 -->
+
+  <main id="result" class="page" hidden>
+
+    <h3>测试结果 · Quiz Result</h3>
+
+    <div class="white-card result-card">
+
+      <i data-lucide="trophy"
+        class="trophy-icon"></i>
+
+      <h2>测试完成！</h2>
+
+      <div id="scoreRing" class="score-ring">
+        <div class="score-inner">
+          <strong id="finalScore">0</strong>
+          <small>总分 / 100</small>
+        </div>
+      </div>
+
+      <h3 id="resultMessage"></h3>
+
+      <p id="accuracy">正确率：0%</p>
+
+      <div class="two-columns">
+
+        <div class="result-correct">
+          <h2 id="correctTotal">0</h2>
+          <span>答对题数</span>
+        </div>
+
+        <div class="result-wrong">
+          <h2 id="wrongTotal">0</h2>
+          <span>答错题数</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <h3>答案解析 · Answer Review</h3>
+
+    <div id="quizResultList"></div>
+
+    <button class="primary"
+      onclick="startQuiz()">
+      <i data-lucide="refresh-cw"></i>
+      重新测试
+    </button>
+
+    <button class="secondary full-width"
+      onclick="openPage('review')">
+      <i data-lucide="book-open"></i>
+      前往错题复习
+    </button>
+
+    <button class="secondary full-width"
+      onclick="openPage('home')">
+      返回首页
+    </button>
+
+  </main>
+
+
+  <!-- 错题复习 -->
+
+  <main id="review" class="page" hidden>
+
+    <div class="between section-title">
+      <h3>错题复习 · Review</h3>
+      <span id="reviewCount">0 个单词</span>
+    </div>
+
+    <div class="goal center">
+      <i data-lucide="rotate-ccw"></i>
+      <h2 id="reviewTotal">0</h2>
+      <p>待复习单词</p>
+      <small>多复习一次，就多记住一点。</small>
+    </div>
+
+    <button class="primary"
+      id="startReviewButton"
+      onclick="startReview()">
+      开始复习
+    </button>
+
+    <div id="reviewList"></div>
+
+  </main>
+
+
+  <!-- 单词本 -->
+
+  <main id="vocabulary" class="page" hidden>
+
+    <h3>我的单词本 · Vocabulary</h3>
+
+    <input class="search-input"
+      id="searchWord"
+      placeholder="搜索英文或华文"
+      oninput="renderVocabulary()">
+
+    <button class="primary" onclick="editCustom()">＋ 添加单词</button>
+    <form id="customForm" class="white-card custom-form" hidden onsubmit="saveCustom(event)">
+      <h4 id="customTitle">添加单词</h4>
+      <label>英文单词<input id="customWord" required maxlength="80"></label>
+      <label>音标<input id="customPhonetic" maxlength="100"></label>
+      <label>词性<input id="customType" maxlength="80"></label>
+      <label>华文意思<input id="customChinese" required maxlength="150"></label>
+      <label>英文例句<input id="customExample" maxlength="300"></label>
+      <label>例句翻译<input id="customTranslation" maxlength="300"></label>
+      <button class="primary" type="submit">保存单词</button>
+      <button class="secondary full-width" type="button" onclick="$('customForm').hidden=true">取消</button>
+    </form>
+    <div id="vocabularyList"></div>
+
+  </main>
+
+
+  <!-- 学习进度 -->
+
+  <main id="progress" class="page" hidden>
+
+    <h3>学习进度 · Progress</h3>
+    <div class="white-card"><h4>最近七天学习统计</h4><div id="weekChart" class="week-chart"></div><small>每日学习过的不重复单词数；未记录的日期显示 —。</small></div>
+
+    <div class="white-card center stats-card">
+      <i data-lucide="chart-no-axes-column"></i>
+      <h2 id="totalLearned">0</h2>
+      <p>今日已学习单词</p>
+    </div>
+
+    <div class="two-columns">
+
+      <div class="white-card center green-text">
+        <h2 id="totalKnown">0</h2>
+        <p>认识的单词</p>
+      </div>
+
+      <div class="white-card center red-text">
+        <h2 id="totalUnknown">0</h2>
+        <p>不认识的单词</p>
+      </div>
+
+    </div>
+
+    <div class="white-card center stats-card">
+      <h2 id="totalReview">0</h2>
+      <p>累计待复习单词</p>
+    </div>
+
+    <div class="white-card center stats-card">
+      <i data-lucide="trophy"></i>
+      <h2 id="latestScore">--</h2>
+      <p>最近一次测试成绩</p>
+      <small id="quizAttempts">已完成测试：0 次</small>
+    </div>
+
+  </main>
+
+
+  <!-- 发音设置 -->
+
+  <main id="settings" class="page" hidden>
+
+    <h3>设置 · Settings</h3>
+<div class="white-card appearance"><h4>外观设置 · Appearance</h4>
+<label for="appearanceMode">显示模式</label><select id="appearanceMode" onchange="saveAppearance()"><option value="light">浅色模式</option><option value="dark">深色模式</option><option value="system">跟随系统</option></select>
+<label for="appearanceTheme">主题颜色</label><select id="appearanceTheme" onchange="saveAppearance()"><option value="blue">经典蓝</option><option value="purple">薰衣草紫</option><option value="green">薄荷绿</option><option value="pink">樱花粉</option><option value="orange">暖阳橙</option></select>
+<label for="appearanceFont">字体大小</label><select id="appearanceFont" onchange="saveAppearance()"><option value="small">小</option><option value="normal">标准</option><option value="large">大</option></select>
+<div class="goal center">WordBloom · 主题预览</div><button class="secondary full-width" onclick="resetAppearance()">恢复默认外观</button></div>
+
+    <div class="white-card">
+
+      <h4>英文发音设置</h4>
+
+      <label>英文口音</label>
+
+      <select id="accent"
+        onchange="saveSettings()">
+        <option value="en-GB">British English 英式英语</option>
+        <option value="en-US">American English 美式英语</option>
+        <option value="en-AU">Australian English 澳式英语</option>
+      </select>
+
+      <div class="between setting-label">
+        <strong>朗读速度</strong>
+        <span id="rateValue">0.90x</span>
+      </div>
+
+      <input type="range"
+        id="voiceRate"
+        min="0.5" max="1.3" step="0.05"
+        value="0.9"
+        oninput="saveSettings()">
+
+      <div class="between setting-label">
+        <strong>声音音调</strong>
+        <span id="pitchValue">1.0</span>
+      </div>
+
+      <input type="range"
+        id="voicePitch"
+        min="0.5" max="1.5" step="0.1"
+        value="1"
+        oninput="saveSettings()">
+
+      <button class="primary"
+        onclick="speakText('Every day is a new beginning.')">
+        <i data-lucide="volume-2"></i>
+        试听发音
+      </button>
+
+      <button class="secondary full-width"
+        onclick="resetSettings()">
+        恢复默认设置
+      </button>
+
+    </div>
+
+<!-- WordBloom 关于应用 -->
+
+<div class="white-card">
+
+  <h4>关于应用 · About</h4>
+
+  <a href="./privacy.html"
+     class="secondary full-width"
+     style="display:flex; align-items:center; gap:12px; text-decoration:none; margin:12px 0;">
+
+    <i data-lucide="shield-check"></i>
+
+    <div style="flex: 1; text-align: left;">
+      <strong>隐私政策</strong>
+      <small>Privacy Policy</small>
+    </div>
+
+    <i data-lucide="chevron-right"></i>
+
+  </a>
+
+  <a href="mailto:wordbloom00@gmail.com"
+     class="secondary full-width"
+     style="display:flex; align-items:center; gap:12px; text-decoration:none; margin:12px 0;">
+
+    <i data-lucide="mail"></i>
+
+    <div style="flex: 1; text-align: left;">
+      <strong>联系我们</strong>
+      <small>Contact Us</small>
+    </div>
+
+    <i data-lucide="chevron-right"></i>
+
+  </a>
+
+</div>
+
+<!-- 关于应用结束 -->
+
+    <div class="white-card center">
+      <h3>WordBloom V11.0</h3>
+      <p id="pwaStatus" role="status">正在检查离线支持…</p>
+      <button id="installApp" class="primary" hidden>安装 WordBloom</button>
+      <p id="installHint">可在浏览器菜单中寻找安装应用或添加到主屏幕。</p>
+      <button id="updateApp" class="secondary full-width" hidden>应用新版并重新加载</button>
+      <p>English Learning App</p>
+      <small>每天进步一点点</small>
+    </div>
+
+  </main>
+
+
+  <!-- 底部导航 -->
+
+  <main id="smart" class="page" hidden>
+<h3>智能复习 · Smart Review</h3><div class="goal"><h2 id="dueCount">0</h2><p>今日待复习单词</p></div>
+<div class="white-card" id="smartSummary"></div><button class="primary" onclick="startSmart()">开始智能复习</button>
+<div id="smartSession" hidden><div class="white-card center"><small id="smartLevel"></small><h2 id="smartWord"></h2><button class="sound-button" onclick="speakText(smartQueue[0])" aria-label="朗读"><i data-lucide="volume-2"></i></button><button class="secondary full-width" onclick="revealSmart()">查看意思</button><div id="smartMeaning" hidden></div></div><div id="smartRatings" class="two-columns" hidden><button class="unknown" onclick="rateSmart(0)">忘记了</button><button class="secondary" onclick="rateSmart(1)">有点难</button><button class="secondary" onclick="rateSmart(2)">记得</button><button class="known" onclick="rateSmart(3)">很简单</button></div></div><div id="smartList"></div></main>
+  <nav>
+
+    <button id="nav-home"
+      class="nav-button active"
+      onclick="openPage('home')">
+      <i data-lucide="house"></i>
+      <span>首页</span>
+    </button>
+
+    <button id="nav-study"
+      class="nav-button"
+      onclick="startStudy()">
+      <i data-lucide="book-open"></i>
+      <span>学习</span>
+    </button>
+
+    <button id="nav-smart" class="nav-button" onclick="openPage('smart')"><i data-lucide="brain"></i><span>复习</span></button>
+    <button id="nav-progress"
+      class="nav-button"
+      onclick="openPage('progress')">
+      <i data-lucide="chart-no-axes-column"></i>
+      <span>进度</span>
+    </button>
+
+    <button id="nav-settings"
+      class="nav-button"
+      onclick="openPage('settings')">
+      <i data-lucide="settings"></i>
+      <span>设置</span>
+    </button>
+
+  </nav>
+
+  <div id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
