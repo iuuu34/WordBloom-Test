@@ -1,3 +1,17 @@
+const uiDictionary = {"每天进步一点点": "Learn a little. Bloom every day.", "今日学习目标 · DAILY GOAL": "Daily goal", "开启今天的英文学习吧！": "Start learning today!", "智能复习 · Smart Review": "Smart Review", "学习功能": "Learning tools", "单词记忆": "Flashcards", "单词测试": "Quiz", "我的单词本": "Vocabulary", "错题复习": "Mistake review", "随机学习": "Shuffle mode", "单词记忆 · Flashcards": "Flashcards", "点击卡片查看意思": "Tap to reveal meaning", "点击卡片返回正面": "Tap to flip back", "查看意思": "Show meaning", "上一个": "Previous", "下一个": "Next", "不认识": "Don't know", "认识": "Know", "认识：0": "Known: 0", "不认识：0": "Unknown: 0", "返回错题本": "Back to mistakes", "单词测试 · Quiz": "Quiz", "请选择正确的华文意思": "Choose the correct Chinese meaning", "下一题": "Next question", "退出测试": "Exit quiz", "测试结果 · Quiz Result": "Quiz result", "测试完成！": "Quiz complete!", "总分 / 100": "Score / 100", "正确率：0%": "Accuracy: 0%", "答对题数": "Correct", "答错题数": "Incorrect", "答案解析 · Answer Review": "Answer review", "重新测试": "Try again", "前往错题复习": "Review mistakes", "返回首页": "Back to home", "错题复习 · Review": "Mistake review", "0 个单词": "0 words", "待复习单词": "Words to review", "多复习一次，就多记住一点。": "Every review helps you remember.", "开始复习": "Start review", "我的单词本 · Vocabulary": "Vocabulary", "＋ 添加单词": "＋ Add word", "添加单词": "Add word", "英文单词": "English word", "音标": "Phonetics", "词性": "Part of speech", "华文意思": "Chinese meaning", "英文例句": "Example sentence", "例句翻译": "Example translation", "保存单词": "Save word", "取消": "Cancel", "学习进度 · Progress": "Progress", "最近七天学习统计": "Last seven days", "每日学习过的不重复单词数；未记录的日期显示 —。": "Unique words studied per day; — means no record.", "今日已学习单词": "Words studied today", "认识的单词": "Known words", "不认识的单词": "Unknown words", "累计待复习单词": "Total words to review", "最近一次测试成绩": "Latest quiz score", "已完成测试：0 次": "Quizzes completed: 0", "设置": "Settings", "SETTINGS · 应用偏好": "Preferences", "界面语言": "App language", "显示模式": "Appearance", "浅色模式": "Light", "深色模式": "Dark", "跟随系统": "System", "主题颜色": "Theme", "经典蓝": "Classic blue", "薰衣草紫": "Lavender", "薄荷绿": "Mint", "樱花粉": "Cherry pink", "暖阳橙": "Warm orange", "字体大小": "Font size", "小": "Small", "标准": "Standard", "大": "Large", "恢复默认外观": "Reset appearance", "VOICE · 发音设置": "Voice settings", "英文口音": "English accent", "British English 英式英语": "British English", "American English 美式英语": "American English", "Australian English 澳式英语": "Australian English", "朗读速度": "Speech rate", "声音音调": "Pitch", "试听发音": "Preview voice", "恢复默认发音设置": "Reset voice settings", "ABOUT · 关于应用": "About", "隐私政策": "Privacy policy", "联系我们": "Contact us", "安装应用": "Install app", "应用新版并重新加载": "Apply update and reload", "可在浏览器菜单中寻找安装应用或添加到主屏幕。": "Use the browser menu to install or add to home screen.", "正在检查离线支持…": "Checking offline support…", "今日待复习单词": "Words due today", "开始智能复习": "Start smart review", "忘记了": "Forgot", "有点难": "Hard", "记得": "Remembered", "很简单": "Easy", "首页": "Home", "学习": "Study", "复习": "Review", "进度": "Progress", "搜索英文或华文": "Search English or Chinese", "朗读单词": "Speak word", "朗读题目": "Speak question", "朗读": "Speak", "暂时无法读取学习记录": "Unable to load learning records", "浏览器无法保存学习记录": "Unable to save learning records", "本次测试已结束，已答错的单词仍会保留": "Quiz ended. Mistakes are saved.", "随机学习 · Shuffle": "Shuffle mode", "隐藏意思": "Hide meaning", "已开启随机学习": "Shuffle enabled", "已关闭随机学习": "Shuffle disabled", "当前浏览器不支持语音朗读": "Speech is unavailable in this browser", "暂时无法朗读，请检查设备语音设置": "Speech unavailable. Check device settings.", "已恢复默认英式发音": "British English defaults restored", "本轮错题复习完成！": "Mistake review complete!", "已掌握，移出错题本": "Mastered and removed from mistakes", "已记录：认识": "Marked as known", "已加入错题本": "Added to mistakes", " 个单词": " words", "暂时没有错题": "No mistakes yet", "不认识或答错的单词会自动加入这里。": "Unknown words and incorrect answers appear here.", "复习 →": "Review →", "暂时没有需要复习的单词": "No words to review", "没有找到相关单词": "No matching words", "朗读 ": "Speak ", "编辑": "Edit", "删除": "Delete", "查看测试成绩": "View results", "回答正确！继续加油。": "Correct! Keep going.", "正确答案：": "Correct answer: ", "。此单词已加入错题本。": ". Added to mistakes.", "确定退出测试吗？本次未完成的测试不会计入成绩。": "Exit quiz? Unfinished quizzes do not count toward scores.", "正确率：": "Accuracy: ", "全部答对，太棒了！": "Perfect score!", "表现不错，继续保持！": "Great work! Keep it up.", "做得不错，再复习一下吧！": "Good effort! Review again.", "继续练习，每一次都是进步。": "Keep practising. Every attempt counts.", "你的答案：": "Your answer: ", "今日学习目标已完成！": "Daily goal complete!", "今天还剩 ": "Remaining today: ", " 个单词，加油！": " words. Keep going!", "认识：": "Known: ", "不认识：": "Unknown: ", " 个待复习": " due", " 分": " points", "已完成测试：": "Quizzes completed: ", " 次": " ", "编辑单词": "Edit word", "请输入英文和华文意思": "Enter the English word and Chinese meaning", "单词已存在": "Word already exists", "单词已保存": "Word saved", "确定删除这个自定义单词吗？": "Delete this custom word?", "单词已删除": "Word deleted", "连续学习：": "Streak: ", " 天 · 已掌握：": " days · Mastered: ", " 个": " words", "新单词": "New", "初步认识": "Introduced", "有印象": "Recognised", "比较熟悉": "Familiar", "熟练": "Proficient", "已掌握": "Mastered", "本轮复习完成": "Review complete", " · 剩余 ": " · Remaining ", "已恢复默认外观": "Default appearance restored", "请使用浏览器菜单安装": "Use the browser menu to install", "已安装 WordBloom": "WordBloom installed", "正在独立窗口运行": "Running in standalone mode", "离线核心文件已缓存": "Offline core files cached", "离线缓存失败，请检查 HTTPS 和文件路径": "Offline caching failed. Check HTTPS and file paths.", "需要 HTTPS 独立网站才能启用离线功能": "HTTPS is required for offline support"};
+const languageKey = location.pathname.startsWith('/WordBloom-Test/') ? 'wordbloom-language-test' : 'wordbloom-language';
+let appLanguage = 'zh';
+try { if(localStorage.getItem(languageKey)==='en') appLanguage='en'; } catch(e) {}
+function ui(text){return appLanguage==='en' ? (uiDictionary[text] ?? text) : text;}
+function setAppLanguage(value){try{localStorage.setItem(languageKey,value==='en'?'en':'zh');location.reload();}catch(e){showToast(ui('浏览器无法保存学习记录'));document.getElementById('appLanguage').value=appLanguage;}}
+document.documentElement.lang=appLanguage==='en'?'en':'zh-Hans';
+document.getElementById('appLanguage').value=appLanguage;
+if(appLanguage==='en'){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode()){if(node.parentElement.closest('script,style'))continue;const key=node.nodeValue.trim();if(Object.hasOwn(uiDictionary,key))node.nodeValue=node.nodeValue.replace(key,ui(key));}
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{for(const a of ['placeholder','aria-label'])if(el.hasAttribute(a))el.setAttribute(a,ui(el.getAttribute(a)));});
+ document.querySelectorAll('.menu-card small, .random-entry small, #study .white-card small').forEach(el=>{if(!el.id)el.hidden=true;});
+}
 
 // ==========================
 // WordBloom V11.0
@@ -243,7 +257,8 @@ let quizAttempts = 0;
 let toastTimer;
 let activeSpeech = null;
 
-const STORAGE_KEY = "wordbloom-v11";
+const isTestSite = location.pathname.startsWith("/WordBloom-Test/");
+const STORAGE_KEY = isTestSite ? "wordbloom-v11-test" : "wordbloom-v11";
 const baseCount = words.length;
 let history = {};
 let srs = Object.create(null);
@@ -287,13 +302,13 @@ function loadRecords() {
     // 同一储存环境下尝试读取V5.0
 
     const raw =
-      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem(STORAGE_KEY) || (!isTestSite && (
       localStorage.getItem("wordbloom-v10") ||
       localStorage.getItem("wordbloom-v9") ||
       localStorage.getItem("wordbloom-v8") ||
       localStorage.getItem("wordbloom-v7") ||
       localStorage.getItem("wordbloom-v6") ||
-       localStorage.getItem("wordbloom-v5");
+       localStorage.getItem("wordbloom-v5")));
 
     const saved = JSON.parse(raw);
 
@@ -362,7 +377,7 @@ function loadRecords() {
 
   } catch (error) {
 
-    showToast("暂时无法读取学习记录");
+    showToast(ui("暂时无法读取学习记录"));
 
   }
 
@@ -395,7 +410,7 @@ function saveRecords() {
 
   } catch (error) {
 
-    showToast("浏览器无法保存学习记录");
+    showToast(ui("浏览器无法保存学习记录"));
 
     return false;
 
@@ -437,7 +452,7 @@ function openPage(page) {
 
     quizActive = false;
 
-    showToast("本次测试已结束，已答错的单词仍会保留");
+    showToast(ui("本次测试已结束，已答错的单词仍会保留"));
 
   }
 
@@ -550,8 +565,8 @@ function startStudy(shuffle = false) {
 
   $("studyTitle").textContent =
     randomMode
-      ? "随机学习 · Shuffle"
-      : "单词记忆 · Flashcards";
+      ? ui("随机学习 · Shuffle")
+      : ui("单词记忆 · Flashcards");
 
   $("exitReviewButton").hidden = true;
 
@@ -613,8 +628,8 @@ function showMeaning() {
 
   $("meaningButton").textContent =
     meaningVisible
-      ? "隐藏意思"
-      : "查看意思";
+      ? ui("隐藏意思")
+      : ui("查看意思");
 
   document.querySelector(".card-front").inert =
     meaningVisible;
@@ -631,7 +646,7 @@ function resetCard() {
 
   $("flipCard").classList.remove("flipped");
 
-  $("meaningButton").textContent = "查看意思";
+  $("meaningButton").textContent = ui("查看意思");
 
   document.querySelector(".card-front").inert =
     false;
@@ -704,17 +719,17 @@ function toggleRandom() {
 
   $("studyTitle").textContent =
     reviewMode
-      ? "错题复习 · Review"
+      ? ui("错题复习 · Review")
       : randomMode
-        ? "随机学习 · Shuffle"
-        : "单词记忆 · Flashcards";
+        ? ui("随机学习 · Shuffle")
+        : ui("单词记忆 · Flashcards");
 
   displayWord();
 
   showToast(
     randomMode
-      ? "已开启随机学习"
-      : "已关闭随机学习"
+      ? ui("已开启随机学习")
+      : ui("已关闭随机学习")
   );
 
 }
@@ -741,7 +756,7 @@ function speakText(text) {
 
   if (!("speechSynthesis" in window)) {
 
-    showToast("当前浏览器不支持语音朗读");
+    showToast(ui("当前浏览器不支持语音朗读"));
 
     return;
 
@@ -803,7 +818,7 @@ function speakText(text) {
       event.error !== "interrupted"
     ) {
 
-      showToast("暂时无法朗读，请检查设备语音设置");
+      showToast(ui("暂时无法朗读，请检查设备语音设置"));
 
     }
 
@@ -887,7 +902,7 @@ function resetSettings() {
 
   if (saveRecords()) {
 
-    showToast("已恢复默认英式发音");
+    showToast(ui("已恢复默认英式发音"));
 
   }
 
@@ -952,7 +967,7 @@ function markWord(isKnown) {
 
       if (saved) {
 
-        showToast("本轮错题复习完成！");
+        showToast(ui("本轮错题复习完成！"));
 
       }
 
@@ -966,7 +981,7 @@ function markWord(isKnown) {
 
     if (saved) {
 
-      showToast("已掌握，移出错题本");
+      showToast(ui("已掌握，移出错题本"));
 
     }
 
@@ -978,8 +993,8 @@ function markWord(isKnown) {
 
     showToast(
       isKnown
-        ? "已记录：认识"
-        : "已加入错题本"
+        ? ui("已记录：认识")
+        : ui("已加入错题本")
     );
 
   }
@@ -1000,7 +1015,7 @@ function renderReviewList() {
   list.innerHTML = "";
 
   $("reviewCount").textContent =
-    reviewWords.length + " 个单词";
+    reviewWords.length + ui(" 个单词");
 
   $("reviewTotal").textContent =
     reviewWords.length;
@@ -1013,8 +1028,8 @@ function renderReviewList() {
     list.innerHTML = `
       <div class="white-card center">
         <i data-lucide="clipboard-check"></i>
-        <h3>暂时没有错题</h3>
-        <p>不认识或答错的单词会自动加入这里。</p>
+        <h3>${ui("暂时没有错题")}</h3>
+        <p>${ui("不认识或答错的单词会自动加入这里。")}</p>
       </div>
     `;
 
@@ -1052,7 +1067,7 @@ function renderReviewList() {
 
     button.className = "list-button";
 
-    button.textContent = "复习 →";
+    button.textContent = ui("复习 →");
 
     button.onclick = () => startReview(name);
 
@@ -1071,7 +1086,7 @@ function startReview(selectedWord = null) {
 
   if (!reviewWords.length) {
 
-    showToast("暂时没有需要复习的单词");
+    showToast(ui("暂时没有需要复习的单词"));
 
     return;
 
@@ -1106,7 +1121,7 @@ function startReview(selectedWord = null) {
   $("randomSwitch").checked = false;
 
   $("studyTitle").textContent =
-    "错题复习 · Review";
+    ui("错题复习 · Review");
 
   $("exitReviewButton").hidden = false;
 
@@ -1147,7 +1162,7 @@ function renderVocabulary() {
 
     list.innerHTML = `
       <div class="white-card center">
-        没有找到相关单词
+        ${ui("没有找到相关单词")}
       </div>
     `;
 
@@ -1187,7 +1202,7 @@ function renderVocabulary() {
 
     button.setAttribute(
       "aria-label",
-      "朗读 " + item.word
+      ui("朗读 ") + item.word
     );
 
     button.onclick = () =>
@@ -1197,7 +1212,7 @@ function renderVocabulary() {
     actions.className = "custom-actions";
     actions.append(button);
     if (words.indexOf(item) >= baseCount) {
-      for (const [label, handler] of [["编辑", () => editCustom(item.word)], ["删除", () => deleteCustom(item.word)]]) {
+      for (const [label, handler] of [[ui("编辑"), () => editCustom(item.word)], [ui("删除"), () => deleteCustom(item.word)]]) {
         const b = document.createElement("button"); b.className = "list-button"; b.textContent = label; b.onclick = handler; actions.append(b);
       }
     }
@@ -1282,8 +1297,8 @@ function displayQuestion() {
 
   $("nextQuizButton").textContent =
     quizIndex === quizQuestions.length - 1
-      ? "查看测试成绩"
-      : "下一题";
+      ? ui("查看测试成绩")
+      : ui("下一题");
 
 
   // 随机抽取3个错误答案
@@ -1454,10 +1469,10 @@ function checkAnswer(selectedWord) {
 
   feedback.textContent =
     isCorrect
-      ? "回答正确！继续加油。"
-      : "正确答案：" +
+      ? ui("回答正确！继续加油。")
+      : ui("正确答案：") +
         correctWord.chinese +
-        "。此单词已加入错题本。";
+        ui("。此单词已加入错题本。");
 
   $("nextQuizButton").disabled = false;
 
@@ -1513,7 +1528,7 @@ function exitQuiz() {
   if (quizActive) {
 
     const confirmed = confirm(
-      "确定退出测试吗？本次未完成的测试不会计入成绩。"
+      ui("确定退出测试吗？本次未完成的测试不会计入成绩。")
     );
 
     if (!confirmed) return;
@@ -1553,7 +1568,7 @@ function finishQuiz() {
     total - quizScore;
 
   $("accuracy").textContent =
-    "正确率：" + percentage + "%";
+    ui("正确率：") + percentage + "%";
 
   $("scoreRing").style.background =
     `conic-gradient(
@@ -1568,19 +1583,19 @@ function finishQuiz() {
 
   if (percentage === 100) {
 
-    message = "全部答对，太棒了！";
+    message = ui("全部答对，太棒了！");
 
   } else if (percentage >= 80) {
 
-    message = "表现不错，继续保持！";
+    message = ui("表现不错，继续保持！");
 
   } else if (percentage >= 60) {
 
-    message = "做得不错，再复习一下吧！";
+    message = ui("做得不错，再复习一下吧！");
 
   } else {
 
-    message = "继续练习，每一次都是进步。";
+    message = ui("继续练习，每一次都是进步。");
 
   }
 
@@ -1629,12 +1644,12 @@ function renderQuizResults() {
     const selected = document.createElement("p");
 
     selected.textContent =
-      "你的答案：" + result.selected;
+      ui("你的答案：") + result.selected;
 
     const correct = document.createElement("p");
 
     correct.textContent =
-      "正确答案：" + result.correct;
+      ui("正确答案：") + result.correct;
 
     row.append(title, selected, correct);
 
@@ -1676,16 +1691,16 @@ function updateProgress() {
 
   $("goalMessage").textContent =
     learned >= 20
-      ? "今日学习目标已完成！"
-      : "今天还剩 " +
+      ? ui("今日学习目标已完成！")
+      : ui("今天还剩 ") +
         (20 - learned) +
-        " 个单词，加油！";
+        ui(" 个单词，加油！");
 
   $("knownCount").textContent =
-    "认识：" + known;
+    ui("认识：") + known;
 
   $("unknownCount").textContent =
-    "不认识：" + unknown;
+    ui("不认识：") + unknown;
 
   $("totalLearned").textContent = learned;
 
@@ -1699,10 +1714,10 @@ function updateProgress() {
   $("reviewBadge").textContent =
     "Review · " +
     reviewWords.length +
-    " 个待复习";
+    ui(" 个待复习");
 
   $("reviewCount").textContent =
-    reviewWords.length + " 个单词";
+    reviewWords.length + ui(" 个单词");
 
   $("reviewTotal").textContent =
     reviewWords.length;
@@ -1710,10 +1725,10 @@ function updateProgress() {
   $("latestScore").textContent =
     latestQuizScore === null
       ? "--"
-      : latestQuizScore + " 分";
+      : latestQuizScore + ui(" 分");
 
   $("quizAttempts").textContent =
-    "已完成测试：" + quizAttempts + " 次";
+    ui("已完成测试：") + quizAttempts + ui(" 次");
 
 }
 
@@ -1771,7 +1786,7 @@ const customFields = {word:"customWord",phonetic:"customPhonetic",type:"customTy
 function editCustom(name = null) {
   editingWord = name;
   const item = words.find(w => w.word === name);
-  $("customTitle").textContent = name ? "编辑单词" : "添加单词";
+  $("customTitle").textContent = name ? ui("编辑单词") : ui("添加单词");
   for (const [key,id] of Object.entries(customFields)) $(id).value = item?.[key] || "";
   $("customForm").hidden = false;
   $("customWord").focus();
@@ -1779,8 +1794,8 @@ function editCustom(name = null) {
 function saveCustom(event) {
   event.preventDefault(); checkDate();
   const item = Object.fromEntries(Object.entries(customFields).map(([key,id]) => [key,$(id).value.trim()]));
-  if (!item.word || !item.chinese) return showToast("请输入英文和华文意思");
-  if (words.some(w => w.word !== editingWord && w.word.toLowerCase() === item.word.toLowerCase())) return showToast("单词已存在");
+  if (!item.word || !item.chinese) return showToast(ui("请输入英文和华文意思"));
+  if (words.some(w => w.word !== editingWord && w.word.toLowerCase() === item.word.toLowerCase())) return showToast(ui("单词已存在"));
   if (editingWord !== null) {
     const index = words.findIndex(w => w.word === editingWord);
     if (index < baseCount) return;
@@ -1790,15 +1805,15 @@ function saveCustom(event) {
     words[index] = item;
   } else words.push(item);
   editingWord = null; $("customForm").hidden = true;
-  if (saveRecords()) showToast("单词已保存");
+  if (saveRecords()) showToast(ui("单词已保存"));
   renderVocabulary(); updateProgress();
 }
 function deleteCustom(name) {
   const index = words.findIndex(w => w.word === name);
-  if (index < baseCount || !confirm("确定删除这个自定义单词吗？")) return;
+  if (index < baseCount || !confirm(ui("确定删除这个自定义单词吗？"))) return;
   checkDate(); words.splice(index,1); delete srs[name]; delete records[name]; removeReviewWord(name);
   $("customForm").hidden = true; editingWord = null;
-  if (saveRecords()) showToast("单词已删除");
+  if (saveRecords()) showToast(ui("单词已删除"));
   renderVocabulary(); updateProgress();
 }
 function renderWeek() {
@@ -1814,16 +1829,16 @@ function dateNumber(k) { const [y,m,d]=k.split("-").map(Number); return new Date
 function statusOf(name) { return srs[name] || {level:0,due:getToday()}; }
 function dueWords() { return words.filter(w=>dateNumber(statusOf(w.word).due)<=dateNumber(getToday())); }
 function renderSmart() {
- const due=dueWords(); $("dueCount").textContent=due.length; $("smartBadge").textContent=due.length+" 个待复习";
+ const due=dueWords(); $("dueCount").textContent=due.length; $("smartBadge").textContent=due.length+ui(" 个待复习");
  let streak=0; let offset=(Object.keys(records).length>0?0:1); while ((offset===0?Object.keys(records).length:history[dateAfter(-offset)])>0) {streak++;offset++;}
  const counts=Array(6).fill(0); words.forEach(w=>counts[statusOf(w.word).level]++);
- $("smartSummary").textContent="连续学习："+streak+" 天 · 已掌握："+counts[5]+" 个";
+ $("smartSummary").textContent=ui("连续学习：")+streak+ui(" 天 · 已掌握：")+counts[5]+ui(" 个");
  const list=$("smartList"); list.replaceChildren();
- counts.forEach((n,i)=>{const row=document.createElement("p");row.textContent="Lv."+i+" · "+["新单词","初步认识","有印象","比较熟悉","熟练","已掌握"][i]+"："+n;list.append(row);});
+ counts.forEach((n,i)=>{const row=document.createElement("p");row.textContent="Lv."+i+" · "+[ui("新单词"),ui("初步认识"),ui("有印象"),ui("比较熟悉"),ui("熟练"),ui("已掌握")][i]+"："+n;list.append(row);});
  words.forEach(w=>{const st=statusOf(w.word);const row=document.createElement("div");row.className="word-list-item";row.textContent=w.word+" · Lv."+st.level+" · "+st.due;list.append(row);});
 }
 function startSmart(){checkDate();smartQueue=shuffleArray(dueWords().map(w=>w.word));showSmart();}
-function showSmart(){const w=words.find(w=>w.word===smartQueue[0]);$("smartSession").hidden=!w;if(!w){showToast("本轮复习完成");return;}$("smartWord").textContent=w.word;$("smartLevel").textContent="Lv."+statusOf(w.word).level+" · 剩余 "+smartQueue.length;$("smartMeaning").textContent=[w.chinese,w.example,w.translation].filter(Boolean).join(" · ");$("smartMeaning").hidden=true;$("smartRatings").hidden=true;}
+function showSmart(){const w=words.find(w=>w.word===smartQueue[0]);$("smartSession").hidden=!w;if(!w){showToast(ui("本轮复习完成"));return;}$("smartWord").textContent=w.word;$("smartLevel").textContent="Lv."+statusOf(w.word).level+ui(" · 剩余 ")+smartQueue.length;$("smartMeaning").textContent=[w.chinese,w.example,w.translation].filter(Boolean).join(" · ");$("smartMeaning").hidden=true;$("smartRatings").hidden=true;}
 function revealSmart(){ $("smartMeaning").hidden=false;$("smartRatings").hidden=false; }
 function rateSmart(r){if(!smartQueue.length||$("smartRatings").hidden)return;checkDate();stopSpeech();const name=smartQueue.shift();const old=statusOf(name).level;const level=r===0?0:r===1?Math.max(1,old):Math.min(5,old+(r===2?1:2));srs[name]={level,due:dateAfter(r===1?1:intervals[level])};records[name]=r>=2;if(r<2)addReviewWord(name);else removeReviewWord(name);saveRecords();updateProgress();showSmart();}
 
@@ -1842,7 +1857,7 @@ function applyAppearance(){
  $("appearanceMode").value=appearance.mode; $("appearanceTheme").value=appearance.theme; $("appearanceFont").value=appearance.font;
 }
 function saveAppearance(){appearance=validateAppearance({mode:$("appearanceMode").value,theme:$("appearanceTheme").value,font:$("appearanceFont").value});applyAppearance();checkDate();saveRecords();}
-function resetAppearance(){appearance={...defaultAppearance};applyAppearance();checkDate();if(saveRecords())showToast("已恢复默认外观");}
+function resetAppearance(){appearance={...defaultAppearance};applyAppearance();checkDate();if(saveRecords())showToast(ui("已恢复默认外观"));}
 if(systemDark.addEventListener)systemDark.addEventListener("change",applyAppearance);else systemDark.addListener(applyAppearance);
 
 loadRecords();
@@ -1865,15 +1880,15 @@ let installPrompt = null;
 window.addEventListener("beforeinstallprompt", event => {
  event.preventDefault(); installPrompt=event; $("installApp").hidden=false;
 });
-$("installApp").onclick=async()=>{if(!installPrompt)return;const prompt=installPrompt;installPrompt=null;$("installApp").hidden=true;try{await prompt.prompt();await prompt.userChoice;}catch(e){showToast("请使用浏览器菜单安装");}};
-window.addEventListener("appinstalled",()=>{$("installApp").hidden=true;$("installHint").textContent="已安装 WordBloom";});
-if(window.matchMedia("(display-mode: standalone)").matches)$("installHint").textContent="正在独立窗口运行";
+$("installApp").onclick=async()=>{if(!installPrompt)return;const prompt=installPrompt;installPrompt=null;$("installApp").hidden=true;try{await prompt.prompt();await prompt.userChoice;}catch(e){showToast(ui("请使用浏览器菜单安装"));}};
+window.addEventListener("appinstalled",()=>{$("installApp").hidden=true;$("installHint").textContent=ui("已安装 WordBloom");});
+if(window.matchMedia("(display-mode: standalone)").matches)$("installHint").textContent=ui("正在独立窗口运行");
 if("serviceWorker" in navigator && window.isSecureContext){
  let reloading=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloading)location.reload();});
  navigator.serviceWorker.register("./sw.js").then(reg=>{
  const offer=()=>{if(!reg.waiting)return;$("updateApp").hidden=false;$("updateApp").onclick=()=>{reloading=true;reg.waiting.postMessage("SKIP_WAITING");};};
  offer();reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(worker)worker.addEventListener("statechange",()=>{if(worker.state==="installed")offer();});});
- navigator.serviceWorker.ready.then(()=>{$("pwaStatus").textContent="离线核心文件已缓存";});
- }).catch(()=>{$("pwaStatus").textContent="离线缓存失败，请检查 HTTPS 和文件路径";});
-}else{$("pwaStatus").textContent="需要 HTTPS 独立网站才能启用离线功能";}
+ navigator.serviceWorker.ready.then(()=>{$("pwaStatus").textContent=ui("离线核心文件已缓存");});
+ }).catch(()=>{$("pwaStatus").textContent=ui("离线缓存失败，请检查 HTTPS 和文件路径");});
+}else{$("pwaStatus").textContent=ui("需要 HTTPS 独立网站才能启用离线功能");}

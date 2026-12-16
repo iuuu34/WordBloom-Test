@@ -96,16 +96,7 @@
       <i data-lucide="chevron-right"></i>
     </button>
 
-    <div class="white-card quote">
-      <h4>
-        <i data-lucide="quote"></i>
-        每日一句 · Daily Quote
-      </h4>
-      <strong>Every day is a new beginning.</strong>
-      <p>每一天都是一个新的开始。</p>
-    </div>
-
-  </main>
+</main>
 
 
   <!-- 单词记忆 -->
@@ -444,26 +435,21 @@
 
   <main id="settings" class="page" hidden>
 
-    <h3>设置 · Settings</h3>
-<div class="white-card appearance"><h4>外观设置 · Appearance</h4>
-<label for="appearanceMode">显示模式</label><select id="appearanceMode" onchange="saveAppearance()"><option value="light">浅色模式</option><option value="dark">深色模式</option><option value="system">跟随系统</option></select>
-<label for="appearanceTheme">主题颜色</label><select id="appearanceTheme" onchange="saveAppearance()"><option value="blue">经典蓝</option><option value="purple">薰衣草紫</option><option value="green">薄荷绿</option><option value="pink">樱花粉</option><option value="orange">暖阳橙</option></select>
-<label for="appearanceFont">字体大小</label><select id="appearanceFont" onchange="saveAppearance()"><option value="small">小</option><option value="normal">标准</option><option value="large">大</option></select>
-<div class="goal center">WordBloom · 主题预览</div><button class="secondary full-width" onclick="resetAppearance()">恢复默认外观</button></div>
-
-    <div class="white-card">
-
-      <h4>英文发音设置</h4>
-
-      <label>英文口音</label>
-
-      <select id="accent"
+    <div class="settings-heading"><h3>设置</h3><i data-lucide="settings"></i></div>
+    <h4 class="settings-caption">SETTINGS · 应用偏好</h4>
+    <div class="white-card settings-group">
+<div class="settings-row"><i data-lucide="languages"></i><label for="appLanguage">界面语言</label><select id="appLanguage" onchange="setAppLanguage(this.value)"><option value="zh">简体中文</option><option value="en">English</option></select></div>
+<div class="settings-row"><i data-lucide="moon"></i><label for="appearanceMode">显示模式</label><select id="appearanceMode" onchange="saveAppearance()"><option value="light">浅色模式</option><option value="dark">深色模式</option><option value="system">跟随系统</option></select></div>
+<div class="settings-row"><i data-lucide="palette"></i><label for="appearanceTheme">主题颜色</label><select id="appearanceTheme" onchange="saveAppearance()"><option value="blue">经典蓝</option><option value="purple">薰衣草紫</option><option value="green">薄荷绿</option><option value="pink">樱花粉</option><option value="orange">暖阳橙</option></select></div>
+<div class="settings-row"><i data-lucide="type"></i><label for="appearanceFont">字体大小</label><select id="appearanceFont" onchange="saveAppearance()"><option value="small">小</option><option value="normal">标准</option><option value="large">大</option></select></div>
+<button class="settings-reset" onclick="resetAppearance()">恢复默认外观</button></div>
+    <h4 class="settings-caption">VOICE · 发音设置</h4>
+    <div class="white-card settings-group settings-voice"><div class="settings-row"><i data-lucide="globe"></i><label for="accent">英文口音</label><select id="accent"
         onchange="saveSettings()">
         <option value="en-GB">British English 英式英语</option>
         <option value="en-US">American English 美式英语</option>
         <option value="en-AU">Australian English 澳式英语</option>
-      </select>
-
+      </select></div>
       <div class="between setting-label">
         <strong>朗读速度</strong>
         <span id="rateValue">0.90x</span>
@@ -486,69 +472,27 @@
         value="1"
         oninput="saveSettings()">
 
-      <button class="primary"
-        onclick="speakText('Every day is a new beginning.')">
+      <button class="secondary full-width"
+        onclick="speakText('Welcome to WordBloom.')">
         <i data-lucide="volume-2"></i>
         试听发音
       </button>
 
       <button class="secondary full-width"
         onclick="resetSettings()">
-        恢复默认设置
+        恢复默认发音设置
       </button>
 
-    </div>
-
-<!-- WordBloom 关于应用 -->
-
-<div class="white-card">
-
-  <h4>关于应用 · About</h4>
-
-  <a href="./privacy.html"
-     class="secondary full-width"
-     style="display:flex; align-items:center; gap:12px; text-decoration:none; margin:12px 0;">
-
-    <i data-lucide="shield-check"></i>
-
-    <div style="flex: 1; text-align: left;">
-      <strong>隐私政策</strong>
-      <small>Privacy Policy</small>
-    </div>
-
-    <i data-lucide="chevron-right"></i>
-
-  </a>
-
-  <a href="mailto:wordbloom00@gmail.com"
-     class="secondary full-width"
-     style="display:flex; align-items:center; gap:12px; text-decoration:none; margin:12px 0;">
-
-    <i data-lucide="mail"></i>
-
-    <div style="flex: 1; text-align: left;">
-      <strong>联系我们</strong>
-      <small>Contact Us</small>
-    </div>
-
-    <i data-lucide="chevron-right"></i>
-
-  </a>
-
 </div>
-
-<!-- 关于应用结束 -->
-
-    <div class="white-card center">
-      <h3>WordBloom V11.0</h3>
-      <p id="pwaStatus" role="status">正在检查离线支持…</p>
-      <button id="installApp" class="primary" hidden>安装 WordBloom</button>
-      <p id="installHint">可在浏览器菜单中寻找安装应用或添加到主屏幕。</p>
-      <button id="updateApp" class="secondary full-width" hidden>应用新版并重新加载</button>
-      <p>English Learning App</p>
-      <small>每天进步一点点</small>
+    <h4 class="settings-caption">ABOUT · 关于应用</h4>
+    <div class="white-card settings-group">
+      <a class="settings-row settings-link" href="./privacy.html"><i data-lucide="shield-check"></i><span>隐私政策</span><i data-lucide="chevron-right"></i></a>
+      <a class="settings-row settings-link" href="mailto:wordbloom00@gmail.com"><i data-lucide="mail"></i><span>联系我们</span><i data-lucide="chevron-right"></i></a>
+      <button id="installApp" class="settings-row settings-link" hidden><i data-lucide="download"></i><span>安装应用</span><i data-lucide="chevron-right"></i></button>
+      <button id="updateApp" class="settings-row settings-link" hidden><i data-lucide="refresh-cw"></i><span>应用新版并重新加载</span><i data-lucide="chevron-right"></i></button>
+      <p id="installHint" class="settings-note">可在浏览器菜单中寻找安装应用或添加到主屏幕。</p>
     </div>
-
+    <div class="settings-footer"><h3>WordBloom</h3><p>Version 11.0</p><p>Learn a little. Bloom every day.</p><small id="pwaStatus" role="status">正在检查离线支持…</small></div>
   </main>
 
 
