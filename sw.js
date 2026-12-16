@@ -3,12 +3,13 @@
  // Bug 02 - Cache Fix Core 5
 
 const SCOPE = self.registration.scope;
-const CACHE = 'wordbloom-v12-jelly-preview-1:' + SCOPE;
+const CACHE = 'wordbloom-v12-jelly-preview-2:' + SCOPE;
 
 const CORE = [
   './index.html',
   './style.css',
   './script.js',
+  './words.js',
   './manifest.json',
   './icon-192(3)-1.png',
   './icon-512(3).png',

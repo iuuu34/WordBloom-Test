@@ -477,7 +477,7 @@ function openPage(page) {
     "quiz",
     "result",
     "review",
-    "vocabulary"
+    "vocabulary", "library"
   ];
 
   const navPage =
@@ -1910,3 +1910,15 @@ if("serviceWorker" in navigator && window.isSecureContext){
  navigator.serviceWorker.ready.then(()=>{$("pwaStatus").textContent=ui("离线核心文件已缓存");});
  }).catch(()=>{$("pwaStatus").textContent=ui("离线缓存失败，请检查 HTTPS 和文件路径");});
 }else{$("pwaStatus").textContent=ui("需要 HTTPS 独立网站才能启用离线功能");}
+
+// Stage 3: opt-in library entries; existing base word indices remain unchanged.
+let wbLibFilter=null, wbLibQueue=[], wbLibIndex=0, wbLibFlip=false;
+const wbLibText=(zh,en)=>appLanguage==='en'?en:zh;
+function wbLibEl(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function wbLibButton(text,fn,cls){const b=wbLibEl('button',text,cls||'wb-lib-button');b.onclick=fn;return b;}
+function wbLibraryOpen(filter=null){wbLibFilter=filter;openPage('library');wbLibBrowse();}
+function wbLibBrowse(){const root=$('wbLibraryRoot');root.replaceChildren(wbLibEl('h2',wbLibText('超级词汇库','Super Word Library')),wbLibEl('p',wbLibText('10 大分类 · 首批词汇','10 categories · Starter collection')));const input=wbLibEl('input');input.placeholder=wbLibText('搜索分类、英文或华文','Search categories, English or Chinese');root.append(input);const grid=wbLibEl('div',undefined,'menu');root.append(grid);const render=()=>{grid.replaceChildren();const q=input.value.trim().toLowerCase();for(const c of WB_LIBRARY.filter(c=>!wbLibFilter||wbLibFilter.includes(c.id))){const entries=c.items.filter(w=>[c.cn,c.en,w.word,w.chinese].some(t=>t.toLowerCase().includes(q)));if(!entries.length)continue;const b=wbLibButton('',()=>wbLibStart(entries), 'menu-card');const icon=wbLibEl('i');icon.dataset.lucide=c.icon;b.append(icon,wbLibEl('strong',wbLibText(c.cn,c.en)),wbLibEl('small',c.en),wbLibEl('small',entries.length+' · '+wbLibText('已掌握 ','Known ')+entries.filter(w=>statusOf(w.word).level===5).length));grid.append(b);}refreshIcons();};input.oninput=render;render();if(wbLibFilter)root.append(wbLibButton(wbLibText('全部分类','All categories'),()=>wbLibraryOpen()));}
+function wbLibStart(entries){wbLibQueue=entries.slice();wbLibIndex=0;wbLibFlip=false;wbLibCard();}
+function wbLibAdd(w){let existing=words.find(x=>x.word.toLowerCase()===w.word.toLowerCase());if(existing)return existing.word;words.push({...w});saveRecords();return w.word;}
+function wbLibCard(){const root=$('wbLibraryRoot'),w=wbLibQueue[wbLibIndex];root.replaceChildren(wbLibButton(wbLibText('返回词汇库','Back to library'),wbLibBrowse),wbLibEl('p',`${wbLibIndex+1} / ${wbLibQueue.length}`));const card=wbLibButton('',()=>{wbPlay('flip');wbLibFlip=!wbLibFlip;wbLibCard();},'wb-lib-card');card.dataset.wbSilent='1';card.append(wbLibEl('h2',wbLibFlip?w.chinese:w.word),wbLibEl('p',wbLibFlip?w.example:w.type),wbLibEl('p',wbLibFlip?w.translation:wbLibText('点击翻转','Tap to flip')));root.append(card,wbLibButton(wbLibText('朗读','Pronounce'),()=>speakText(w.word)),wbLibButton(wbLibText('加入单词本','Add to vocabulary'),()=>{wbLibAdd(w);updateProgress();showToast(wbLibText('已在单词本中','In your vocabulary'));}));const row=wbLibEl('div',undefined,'two-columns');for(const [known,label] of [[false,wbLibText('不认识','Unknown')],[true,wbLibText('认识','Known')]])row.append(wbLibButton(label,()=>{checkDate();const name=wbLibAdd(w);records[name]=known;const level=known?Math.min(5,statusOf(name).level+1):0;srs[name]={level,due:dateAfter(intervals[level])};if(known)removeReviewWord(name);else addReviewWord(name);saveRecords();updateProgress();wbLibMove(1);}));root.append(row);const nav=wbLibEl('div',undefined,'two-columns');nav.append(wbLibButton(wbLibText('上一个','Previous'),()=>wbLibMove(-1)),wbLibButton(wbLibText('下一个','Next'),()=>wbLibMove(1)));root.append(nav,wbLibButton(wbLibText('随机学习','Shuffle'),()=>wbLibStart(shuffleArray(wbLibQueue.slice()))));}
+function wbLibMove(n){stopSpeech();wbLibIndex=(wbLibIndex+n+wbLibQueue.length)%wbLibQueue.length;wbLibFlip=false;wbLibCard();}

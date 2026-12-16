@@ -1,0 +1,1 @@
+Stage 3 starter preview: 50 original learning entries, 10 categories. Not the full 2500 target. Upload index.html, script.js, style.css, words.js, sw.js and privacy.html to test only. Existing storage keys unchanged. Device testing pending.
