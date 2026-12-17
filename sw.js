@@ -3,7 +3,7 @@
  // Bug 02 - Cache Fix Core 5
 
 const SCOPE = self.registration.scope;
-const CACHE = 'wordbloom-v12-jelly-preview-4-spm-exam-1:' + SCOPE;
+const CACHE = 'wordbloom-v12-jelly-preview-4-spm-authentic-2:' + SCOPE;
 
 const CORE = [
   './index.html',

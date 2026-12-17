@@ -1,0 +1,5 @@
+WordBloom V12 Authentic Examination — test build
+Based on WB-SPM-Full.zip. Upload patch files to the test repository only.
+Original listening set: 30 questions, four formats, 40-minute timer, device speech synthesis at rate 1, two readings per segment. Not official audio; timing and voice quality require device testing. Uploaded audio uses original speed; select already repeated when appropriate. Existing custom papers use manual text entry, not OCR or automatic structured conversion.
+Speaking: solo scripted partner or same-device duo, part selection, preparation/response timers, recording and optional browser speech recognition, per-answer report. AI backend, dynamic dialogue, grammar analysis and professional scoring are NOT connected. No official score is generated. Browser recognition may process speech remotely with consent. Recordings and history use existing local IndexedDB.
+No separate answer sheet or slow mode. Existing vocabulary features retained. Browser and Android end-to-end testing pending.
