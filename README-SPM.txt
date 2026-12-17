@@ -1,0 +1,6 @@
+WordBloom V12 SPM Examination — test build
+Patch: replace index.html, practice.css, sw.js; add exam.js, exam-data.js, exam-demo.mp3.
+Original quiz and all other source files retained. New exam records and uploaded files stored locally in IndexedDB; spelling also updates existing vocabulary records. Do not clear site data.
+Listening: 40 minute deadline while page is open, automatic two readings (one if uploaded file already contains two), original synthetic audio sample, 30 questions. Sample is not a faithful official paper: uses typed answers, not full official multiple-choice format; audio pacing is abbreviated. Custom PDF/image files are stored and can be opened; manually transcribe questions and answer keys. TXT imports one line per question/answer. Use | for alternatives. No answer key means ungraded.
+Speaking: 12 minute deadline, preset questions, local recording and typed transcript; no automatic speech transcription, AI grammar correction, or adaptive examiner yet. No official speaking score. Browser microphone permission required. No network AI service or credentials included.
+Leaving the exam cancels it; reload does not resume it. Browser suspension may delay auto-submit until resumed. Audio playback restrictions are UI-level, not tamper-proof. Device tests required. Test only on WordBloom-Test first.
