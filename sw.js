@@ -3,13 +3,16 @@
  // Bug 02 - Cache Fix Core 5
 
 const SCOPE = self.registration.scope;
-const CACHE = 'wordbloom-v12-jelly-preview-3-adaptive-mascot:' + SCOPE;
+const CACHE = 'wordbloom-v12-jelly-preview-4-super-practice:' + SCOPE;
 
 const CORE = [
   './index.html',
   './style.css',
   './script.js',
   './words.js',
+  './practice.js',
+  './practice-data.js',
+  './practice.css',
   './mascot.png',
   './manifest.json',
   './icon-192(3)-1.png',

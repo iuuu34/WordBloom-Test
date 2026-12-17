@@ -1,0 +1,7 @@
+const WBPracticeData={
+ pairs:[['ship','sheep'],['sit','seat'],['full','fool'],['live','leave'],['bed','bad'],['pen','pan'],['rice','lice'],['light','right']],
+ ipa:[['ship','/ʃɪp/','短元音 /ɪ/'],['sheep','/ʃiːp/','长元音 /iː/'],['think','/θɪŋk/','清辅音 /θ/'],['this','/ðɪs/','浊辅音 /ð/'],['book','/bʊk/','短元音 /ʊ/'],['food','/fuːd/','长元音 /uː/']],
+ passages:[['Maya visits the library every Friday. She borrows two books.','When does Maya visit the library?','Friday',['Monday','Sunday','Tuesday'],'玛雅每周五去图书馆。'],['Adam takes the bus to school because it is raining.','How does Adam travel to school?','By bus',['By train','On foot','By bicycle'],'因为下雨，亚当搭巴士上学。'],['The club meets at three in the afternoon. Everyone brings a notebook.','What should everyone bring?','A notebook',['A ball','A hat','A cup'],'社团下午三点集合，每人带笔记本。'],['Sara plants flowers in her garden. She waters them every morning.','When does Sara water the flowers?','Every morning',['Every evening','On Sundays','At midnight'],'莎拉每天早上浇花。']],
+ dialogues:[['At the library','Could I borrow this book, please?','在图书馆借书'],['At a shop','How much does this notebook cost?','询问价格'],['At school','Could you explain this question to me?','请求解释'],['At a station','Where can I buy a ticket?','询问购票地点']],
+ topics:[['My favourite subject','Describe your favourite subject and explain why.'],['A healthy routine','Describe a daily routine that helps you feel well.'],['Protecting nature','Explain two ways students can protect nature.'],['A memorable school day','Describe a school day you remember.']]
+};
